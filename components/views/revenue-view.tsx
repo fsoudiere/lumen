@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import {
   Bar,
   Line,
@@ -27,6 +28,12 @@ const toneStyles: Record<string, string> = {
 }
 
 export function RevenueView() {
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
   return (
     <section className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -66,62 +73,64 @@ export function RevenueView() {
           </div>
         </div>
 
-        <div className="mt-6 h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={revenueChannelSeries} margin={{ left: -16, right: 8, top: 8 }}>
-              <CartesianGrid stroke="oklch(1 0 0 / 6%)" vertical={false} />
-              <XAxis
-                dataKey="month"
-                stroke="oklch(0.65 0.005 285)"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                yAxisId="left"
-                stroke="oklch(0.65 0.005 285)"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                yAxisId="right"
-                orientation="right"
-                stroke="oklch(0.65 0.005 285)"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-              />
-              <Tooltip
-                cursor={{ fill: "oklch(1 0 0 / 5%)" }}
-                contentStyle={{
-                  background: "oklch(0.205 0.004 285)",
-                  border: "1px solid oklch(1 0 0 / 12%)",
-                  borderRadius: "0.625rem",
-                  fontSize: "12px",
-                  color: "oklch(0.97 0.002 285)",
-                }}
-                labelStyle={{ color: "oklch(0.65 0.005 285)" }}
-              />
-              <Bar
-                yAxisId="left"
-                dataKey="direct"
-                name="Direct bookings"
-                fill="oklch(0.7 0.15 162)"
-                radius={[4, 4, 0, 0]}
-                barSize={14}
-              />
-              <Line
-                yAxisId="right"
-                type="monotone"
-                dataKey="ota"
-                name="OTA commissions"
-                stroke="oklch(0.78 0.13 78)"
-                strokeWidth={2}
-                dot={false}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
+        <div className="mt-6 h-[400px] w-full min-w-0 block relative">
+          {isMounted && (
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={revenueChannelSeries} margin={{ left: -16, right: 8, top: 8 }}>
+                <CartesianGrid stroke="oklch(1 0 0 / 6%)" vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  stroke="oklch(0.65 0.005 285)"
+                  fontSize={11}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <YAxis
+                  yAxisId="left"
+                  stroke="oklch(0.65 0.005 285)"
+                  fontSize={11}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <YAxis
+                  yAxisId="right"
+                  orientation="right"
+                  stroke="oklch(0.65 0.005 285)"
+                  fontSize={11}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <Tooltip
+                  cursor={{ fill: "oklch(1 0 0 / 5%)" }}
+                  contentStyle={{
+                    background: "oklch(0.205 0.004 285)",
+                    border: "1px solid oklch(1 0 0 / 12%)",
+                    borderRadius: "0.625rem",
+                    fontSize: "12px",
+                    color: "oklch(0.97 0.002 285)",
+                  }}
+                  labelStyle={{ color: "oklch(0.65 0.005 285)" }}
+                />
+                <Bar
+                  yAxisId="left"
+                  dataKey="direct"
+                  name="Direct bookings"
+                  fill="oklch(0.7 0.15 162)"
+                  radius={[4, 4, 0, 0]}
+                  barSize={14}
+                />
+                <Line
+                  yAxisId="right"
+                  type="monotone"
+                  dataKey="ota"
+                  name="OTA commissions"
+                  stroke="oklch(0.78 0.13 78)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          )}
         </div>
       </Card>
 

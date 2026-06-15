@@ -17,7 +17,7 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { label: "Overview", icon: LayoutDashboard },
   { label: "Properties", icon: Building2 },
-  { label: "AI Audit", icon: Sparkles },
+  { label: "Audit", icon: Sparkles },
   { label: "Revenue", icon: Gauge },
   { label: "Invoices", icon: Receipt },
 ]
